@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #008080; /* The classic Windows 98 Teal */
+  overflow: hidden; /* Prevents scrollbars on the desktop */
+  font-family: 'Pixelated MS Sans Serif', Arial; /* Fallback font */
+}
+
+/* Helper to make icons look clickable */
+.desktop-icon {
+  width: 80px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  margin: 20px;
+  display: inline-block;
+}
+
+.desktop-icon img {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 5px;
+}
+
+.desktop-icon p {
+  margin: 0;
+  text-shadow: 1px 1px #000; /* Text drop shadow for readability */
+}
+
+/* --- RESIZE HANDLES --- */
+.react-resizable {
+  position: relative;
+}
+
+/* The grab handle for the Bottom-Right Corner */
+.react-resizable-handle-se {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  right: 0;
+  cursor: se-resize; /* Diagonal arrow cursor */
+  z-index: 100;
+}
+
+/* Optional: Add a visual "grip" in the bottom right corner like Windows 98 */
+.react-resizable-handle-se::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, transparent 0%, transparent 50%, gray 50%, gray 100%);
+  background-size: 4px 4px; /* Creates the little dots/lines */
+}
+
+/* Right Edge Handle */
+.react-resizable-handle-e {
+  position: absolute;
+  width: 10px;
+  right: -5px;
+  top: 0;
+  bottom: 0;
+  cursor: e-resize;
+  z-index: 90;
+}
+
+/* Bottom Edge Handle */
+.react-resizable-handle-s {
+  position: absolute;
+  height: 10px;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  cursor: s-resize;
+  z-index: 90;
+}
