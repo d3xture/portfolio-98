@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+
+// Phones and tablets: one tap opens, since double-tap isn't reliable there.
+const TOUCH = () => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 import { icon } from '../data/fs';
 
 const SUNKEN = 'inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080';
@@ -52,7 +55,7 @@ const FolderView = ({ root, onOpen }) => {
               key={item.name}
               className="folder-item"
               title={item.type === 'link' ? item.href : 'Double-click to open'}
-              onClick={(e) => { e.stopPropagation(); setSelected(item.name); }}
+              onClick={(e) => { e.stopPropagation(); setSelected(item.name); if (TOUCH()) open(item); }}
               onDoubleClick={(e) => { e.stopPropagation(); open(item); }}
               onKeyDown={(e) => { if (e.key === 'Enter') open(item); }}
               style={{

@@ -39,7 +39,11 @@ const Window = ({
     setSize({ width: size.width, height: size.height });
   };
 
-  const windowStyle = isMaximized ? {
+  // Phones: every window fills the screen, like an app.
+  const phone = vw < 700;
+  const full = isMaximized || phone;
+
+  const windowStyle = full ? {
     position: 'fixed',
     top: 0,
     left: 0,
@@ -59,14 +63,14 @@ const Window = ({
     ...hidden
   };
 
-  if (isMaximized) {
+  if (full) {
     return (
-      <div className="window" style={windowStyle}>
+      <div className="window" style={windowStyle} onMouseDown={onFocus}>
         <div className="title-bar">
           <div className="title-bar-text">{title}</div>
           <div className="title-bar-controls">
             <button aria-label="Minimize" onClick={onMinimize} />
-            <button aria-label="Restore" onClick={() => setIsMaximized(false)} />
+            {!phone && <button aria-label="Restore" onClick={() => setIsMaximized(false)} />}
             <button aria-label="Close" onClick={onClose} />
           </div>
         </div>

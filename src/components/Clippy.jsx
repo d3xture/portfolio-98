@@ -45,7 +45,8 @@ const Paperclip = () => (
 );
 
 const Clippy = ({ windows }) => {
-  const [open, setOpen] = useState(true); // false: tucked away as a small button
+  // false: tucked away as a small button. Starts tucked away on phones, where it would cover the window.
+  const [open, setOpen] = useState(() => typeof window === 'undefined' || window.innerWidth >= 700);
   const [isIdle, setIsIdle] = useState(false);
   const [tip, setTip] = useState(-1); // -1: tip for the top window; else a GENERAL tip
 

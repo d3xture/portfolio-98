@@ -3,17 +3,22 @@ import Draggable from 'react-draggable';
 
 const DesktopIcon = ({ icon, label, onClick, startPosition }) => {
   const nodeRef = useRef(null);
+  const moved = useRef(false);
 
   return (
     <Draggable 
       nodeRef={nodeRef} 
       grid={[80, 80]} // Snaps to a grid like real Windows
       defaultPosition={startPosition} // {x: 0, y: 0}
+      onStart={() => { moved.current = false; }}
+      onDrag={() => { moved.current = true; }}
+      // Open on release unless it was dragged. A plain onClick never fires on touch screens,
+      // because the drag handler cancels the tap.
+      onStop={(e) => { if (!moved.current) onClick(e); }}
     >
       <div 
         ref={nodeRef}
-        className="desktop-icon" 
-        onClick={onClick}
+        className="desktop-icon"
         style={{
           width: '70px',
           textAlign: 'center',

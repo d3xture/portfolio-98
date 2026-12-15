@@ -113,7 +113,7 @@ const InternetExplorer = ({ startUrl = HOME, onOpenWindow }) => {
         <h1 style={{ ...S.h1, textAlign: 'center', fontSize: 34 }}>Harris's Home Page</h1>
         <p style={{ textAlign: 'center', margin: 0 }}><i>{PROFILE.title} &middot; {PROFILE.location}</i></p>
         <Nav />
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 190px', gap: 14, alignItems: 'start' }}>
+        <div className="ie-home-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 190px', gap: 14, alignItems: 'start' }}>
           <div>
             <p>{PROFILE.about}</p>
             <h2 style={S.h2}>What's new</h2>

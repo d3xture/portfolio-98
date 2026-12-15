@@ -94,3 +94,8 @@ body {
 
 .blink { animation: blinker 1s linear infinite; }
 @keyframes blinker { 50% { opacity: 0; } }
+
+/* Phones */
+@media (max-width: 699px) {
+  .ie-home-grid { grid-template-columns: 1fr !important; }
+}

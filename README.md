@@ -11,6 +11,10 @@ My personal portfolio, built as a working Windows 98 desktop in the browser.
 | ![My Projects and the Hidayah README](docs/screenshots/02-projects-readme.png) | ![Internet Explorer and Resume.txt](docs/screenshots/03-internet-explorer-resume.png) |
 | ![MS-DOS Prompt and the skills tree](docs/screenshots/04-ms-dos-skills.png) | ![Start menu and Find](docs/screenshots/05-start-menu-find.png) |
 
+On a phone, every window opens full-screen:
+
+![The portfolio on a phone](docs/screenshots/06-on-a-phone.png)
+
 A 40-second walkthrough is in [docs/screenshots/walkthrough.mp4](docs/screenshots/walkthrough.mp4).
 
 A 3-second boot (any key skips it, and a refresh goes straight to the desktop), draggable windows, a Start menu, and small apps:
