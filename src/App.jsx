@@ -64,7 +64,11 @@ const readme = (folder) => ALL.find((i) => i.path === `C:\\My Projects\\${folder
 const HELP = ALL.find((i) => i.name === 'Help.txt');
 
 function App() {
-  const [phase, setPhase] = useState({ name: 'boot', startAt: 'off' }); // boot | desktop | login | off
+  // A refresh in the same tab goes straight to the desktop.
+  const [phase, setPhase] = useState(() => {
+    try { if (sessionStorage.getItem('h98_booted')) return { name: 'desktop' }; } catch { /* private mode */ }
+    return { name: 'boot', startAt: 'off' };
+  }); // boot | desktop | login | off
   const [showBSOD, setShowBSOD] = useState(false);
   const [windows, setWindows] = useState(initialWindows);
   const [startMenuOpen, setStartMenuOpen] = useState(false);

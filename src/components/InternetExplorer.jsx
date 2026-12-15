@@ -113,8 +113,8 @@ const InternetExplorer = ({ startUrl = HOME, onOpenWindow }) => {
         <h1 style={{ ...S.h1, textAlign: 'center', fontSize: 34 }}>Harris's Home Page</h1>
         <p style={{ textAlign: 'center', margin: 0 }}><i>{PROFILE.title} &middot; {PROFILE.location}</i></p>
         <Nav />
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}><tbody><tr>
-          <td style={{ verticalAlign: 'top', paddingRight: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 190px', gap: 14, alignItems: 'start' }}>
+          <div>
             <p>{PROFILE.about}</p>
             <h2 style={S.h2}>What's new</h2>
             <ul>
@@ -122,8 +122,8 @@ const InternetExplorer = ({ startUrl = HOME, onOpenWindow }) => {
               <li>Working on the AI assistant for <A to={HOME + 'projects/findustad'}>Findustad</A></li>
               <li>Data science notes: <A to={HOME + 'data-science'}>SpaceX, TensorFlow and more</A></li>
             </ul>
-          </td>
-          <td style={{ verticalAlign: 'top', width: 190 }}>
+          </div>
+          <div>
             <div style={{ border: '3px ridge #c0c0c0', background: '#fff', padding: 8, fontFamily: 'Arial', fontSize: 12 }}>
               <b>Cool links</b>
               <ul style={{ paddingLeft: 16, margin: '6px 0' }}>
@@ -133,8 +133,8 @@ const InternetExplorer = ({ startUrl = HOME, onOpenWindow }) => {
                 <li><A to={SEEK}>Seek98 search</A></li>
               </ul>
             </div>
-          </td>
-        </tr></tbody></table>
+          </div>
+        </div>
         <UnderConstruction />
         <hr style={S.hr} />
         <p style={{ textAlign: 'center', fontFamily: 'Arial', fontSize: 12 }}>
@@ -225,13 +225,14 @@ const InternetExplorer = ({ startUrl = HOME, onOpenWindow }) => {
       <div style={{ ...S.page, ...S.tiled }}>
         <h1 style={S.h1}>Skills</h1>
         <Nav />
-        <table border="1" cellPadding="6" style={{ borderCollapse: 'collapse', background: '#fff', width: '100%' }}>
-          <tbody>
-            {SKILLS.map((s) => (
-              <tr key={s.group}><th style={{ background: '#000080', color: '#fff', textAlign: 'left', whiteSpace: 'nowrap' }}>{s.group}</th><td>{s.items.join(', ')}</td></tr>
-            ))}
-          </tbody>
-        </table>
+        <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', border: '2px outset #c0c0c0', background: '#fff' }}>
+          {SKILLS.map((s) => (
+            <React.Fragment key={s.group}>
+              <div style={{ background: '#000080', color: '#fff', fontWeight: 'bold', padding: 6, borderBottom: '1px solid #fff' }}>{s.group}</div>
+              <div style={{ padding: 6, borderBottom: '1px solid #ccc' }}>{s.items.join(', ')}</div>
+            </React.Fragment>
+          ))}
+        </div>
       </div>
     ),
     'data-science': () => (
