@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 
-const BootSequence = ({ onComplete }) => {
-  const [stage, setStage] = useState('off'); // 'off' -> 'bios' -> 'splash' -> 'complete'
+const BootSequence = ({ onComplete, startAt = 'off' }) => {
+  const [stage, setStage] = useState(startAt); // 'off' -> 'bios' -> 'splash' -> 'complete'
   
   // Audio ref to preload the sound
-  const audioRef = React.useRef(new Audio('/startup.mp3'));
+  const audioRef = React.useRef(new Audio('startup.mp3'));
 
   useEffect(() => {
     if (stage === 'bios') {
@@ -92,7 +92,7 @@ const BootSequence = ({ onComplete }) => {
       }}>
         {/* The Boot Logo */}
         <img 
-          src="/boot-logo.png" // Pointing to your local file in public/
+          src="boot-logo.png" // Pointing to your local file in public/
           alt="Windows 98 Boot" 
           style={{ 
             width: '600px', // Fixed size for authenticity

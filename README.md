@@ -1,16 +1,47 @@
-# React + Vite
+# Windows 98 Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal portfolio, built as a working Windows 98 desktop in the browser.
 
-Currently, two official plugins are available:
+Boot screen, login, draggable windows, a Start menu, and small apps:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **My Computer** – who I am, at a glance
+- **My Projects** – `Hidayah` (README.txt + Hidayah.exe), `Findustad` (README.txt, app coming), `Data Science`, and links to GitHub
+- **Hidayah.exe** – my final year project, [Hidayah](https://github.com/sourceHarris/hidayah), running for real inside a Windows 98-style phone (guest demo: the AI chat needs its server, which isn't hosted here)
+- **Resume.txt** – my resume in Notepad
+- **Internet Explorer** – a small offline web at `harris.home`: about, projects, skills, data science, FilmHex, a guestbook and hit counter, plus a search engine at `seek.home`
+- **MS-DOS Prompt** – a real little shell over the same files: `dir`, `cd`, `type`, `start`, `whoami`, `skills`, `sysinfo`, `git log`… (`help` lists them; Tab completes, arrows recall)
+- **Start menu** – Run…, Find, Help, Display Properties (wallpapers + screensaver), Log Off and Shut Down/Restart
+- **Winamp** – three original chiptunes, synthesised live with Web Audio
+- **System Properties** – skills shown as a Device Manager tree
+- **FilmHex**, **Paint**, Clippy, a starfield screensaver, and a Blue Screen of Death
 
-## React Compiler
+All text lives in `src/data/content.js`, and the file system in `src/data/fs.js`. Edit those to update the site.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+React 19, Vite, [98.css](https://github.com/jdan/98.css), react-draggable, react-resizable.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+```bash
+npm ci
+npm run dev
+```
+
+Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
+
+## Updating the Hidayah demo
+
+`public/apps/hidayah` is a web build of Hidayah in demo mode. To rebuild it from a Hidayah checkout:
+
+```bash
+scripts/build-hidayah-demo.sh /path/to/hidayah
+```
+
+The site must be served from the domain root, because the demo lives at `/apps/hidayah/`.
+
+## Credits
+
+Windows 98 is a trademark of Microsoft. This is a fan-made, non-commercial tribute.
+Icons from [win98icons.alexmeub.com](https://win98icons.alexmeub.com).
+Styling by [98.css](https://github.com/jdan/98.css).

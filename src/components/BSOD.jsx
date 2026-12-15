@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 const BSOD = ({ onRestart }) => {
   // Allow clicking anywhere to "restart"
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const handleKeyDown = () => {
       // Pressing any key also restarts
       onRestart();
     };

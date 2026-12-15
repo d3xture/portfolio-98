@@ -1,26 +1,38 @@
 import React, { useState, useEffect } from 'react';
 
 const Clippy = ({ windows }) => {
-  const [text, setText] = useState("Hi! I'm Clippy, your portfolio assistant.");
   const [isVisible, setIsVisible] = useState(true);
+  const [isIdle, setIsIdle] = useState(false);
 
-  // React to Window Changes
+  // Tips for the window on top; the idle hint after 5 seconds with nothing open.
+  const TIPS = {
+    hidayahApp: "That's Hidayah, Harris's final year project. Try the Quran tab!",
+    notepad: "It looks like you're reading a resume. Would you like to hire Harris?",
+    viewer: 'Reading the README? Good taste.',
+    explorer: 'Psst... sign the guestbook before you leave.',
+    terminal: 'Try typing SYSINFO. Or START hidayah.',
+    winamp: 'Those tunes are synthesized live. Turn it up!',
+    paint: "It looks like you're making art. Don't forget to save!",
+    projects: 'Double-click Hidayah, then Hidayah.exe.',
+    system: "Checking system specs... Yep, you're running on pure talent.",
+    find: 'Try searching for "roman urdu".',
+  };
+  const top = Object.values(windows)
+    .filter((w) => w.isOpen && !w.isMinimized)
+    .sort((x, y) => y.zIndex - x.zIndex)[0];
+  const anyAppOpen = Boolean(top);
+
   useEffect(() => {
-    if (windows.notepad.isOpen) {
-      setText("It looks like you're reading a Resume. Would you like to hire Harris?");
-    } else if (windows.paint.isOpen) {
-      setText("It looks like you're making art. Don't forget to save!");
-    } else if (windows.terminal.isOpen) {
-      setText("Be careful! Don't delete the C: drive.");
-    } else if (windows.system && windows.system.isOpen) {
-      setText("Checking system specs... Yep, you're running on pure talent.");
-    } else {
-       const idle = setTimeout(() => {
-           setText("Need help? Click 'Start' to explore.");
-       }, 5000);
-       return () => clearTimeout(idle);
-    }
-  }, [windows]);
+    if (anyAppOpen) return undefined;
+    const idle = setTimeout(() => setIsIdle(true), 5000);
+    return () => {
+      clearTimeout(idle);
+      setIsIdle(false);
+    };
+  }, [anyAppOpen]);
+
+  let text = TIPS[top?.id] || "Hi! I'm Clippy, your portfolio assistant.";
+  if (!top && isIdle) text = "Need help? Click 'Start' to explore.";
 
   if (!isVisible) return null;
 
@@ -68,7 +80,8 @@ const Clippy = ({ windows }) => {
       {/* Clippy Image */}
       <img 
         src="https://media.tenor.com/J_YfC28iX54AAAAi/clippy-microsoft.gif" 
-        alt="Clippy" 
+        alt="Clippy"
+        onError={(e) => { e.currentTarget.style.display = 'none'; }} // hide if the gif can't load
         onClick={() => setIsVisible(false)} // Click Clippy to close
         style={{ 
             width: '80px', 
