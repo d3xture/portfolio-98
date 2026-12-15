@@ -13,7 +13,8 @@ const Window = ({
   onFocus, 
   isMinimized,
   initialWidth = 350,  // Reverted default to 350px
-  initialHeight = 250  // Smaller default height
+  initialHeight = 250,  // Smaller default height
+  initialPosition,
 }) => {
   const nodeRef = useRef(null);
   const [isMaximized, setIsMaximized] = useState(false);
@@ -21,13 +22,28 @@ const Window = ({
   // Initialize state with the passed props
   const [size, setSize] = useState({ width: initialWidth, height: initialHeight });
 
-  if (!isOpen || isMinimized) return null;
+  if (!isOpen) return null;
+
+  // Default: to the right of the desktop icons, kept on screen.
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+  const wanted = initialPosition || { x: 330, y: 20 };
+  const defaultPosition = {
+    x: Math.max(0, Math.min(wanted.x, vw - size.width)),
+    y: Math.max(0, Math.min(wanted.y, vh - 40 - size.height)),
+  };
+  // Minimized windows stay mounted (hidden) so apps inside keep their state.
+  const hidden = isMinimized ? { display: 'none' } : {};
 
   const onResize = (event, { size }) => {
     setSize({ width: size.width, height: size.height });
   };
 
-  const windowStyle = isMaximized ? {
+  // Phones: every window fills the screen, like an app.
+  const phone = vw < 700;
+  const full = isMaximized || phone;
+
+  const windowStyle = full ? {
     position: 'fixed',
     top: 0,
     left: 0,
@@ -35,24 +51,26 @@ const Window = ({
     height: 'calc(100vh - 40px)',
     zIndex: zIndex,
     display: 'flex',
-    flexDirection: 'column'
+    flexDirection: 'column',
+    ...hidden
   } : {
     position: 'absolute',
     width: size.width,
     height: size.height,
     zIndex: zIndex,
     display: 'flex',
-    flexDirection: 'column'
+    flexDirection: 'column',
+    ...hidden
   };
 
-  if (isMaximized) {
+  if (full) {
     return (
-      <div className="window" style={windowStyle}>
+      <div className="window" style={windowStyle} onMouseDown={onFocus}>
         <div className="title-bar">
           <div className="title-bar-text">{title}</div>
           <div className="title-bar-controls">
             <button aria-label="Minimize" onClick={onMinimize} />
-            <button aria-label="Restore" onClick={() => setIsMaximized(false)} />
+            {!phone && <button aria-label="Restore" onClick={() => setIsMaximized(false)} />}
             <button aria-label="Close" onClick={onClose} />
           </div>
         </div>
@@ -64,14 +82,14 @@ const Window = ({
   }
 
   return (
-    <Draggable nodeRef={nodeRef} handle=".title-bar" onMouseDown={onFocus}>
+    <Draggable nodeRef={nodeRef} handle=".title-bar" onMouseDown={onFocus} defaultPosition={defaultPosition}>
       <Resizable 
         width={size.width} 
         height={size.height} 
         onResize={onResize}
         resizeHandles={['se', 'e', 's']}
         minConstraints={[200, 150]} 
-        maxConstraints={[1000, 800]}
+        maxConstraints={[1600, 1200]}
       >
         <div ref={nodeRef} className="window" style={windowStyle}>
           <div className="title-bar">

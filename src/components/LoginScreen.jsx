@@ -6,7 +6,7 @@ const LoginScreen = ({ onLogin }) => {
 
   const handleLogin = () => {
 
-    const audio = new Audio('/startup.mp3');
+    const audio = new Audio('startup.mp3');
     audio.volume = 0.08;
 
     audio.play().catch(error => {
@@ -37,7 +37,7 @@ const LoginScreen = ({ onLogin }) => {
         <div className="window-body">
           <div style={{ display: 'flex', alignItems: 'center', marginBottom: 20 }}>
             <img 
-              src="https://win98icons.alexmeub.com/icons/png/key_win-1.png" 
+              src="icons/key_win-1.png" 
               alt="key" 
               style={{ width: 48, height: 48, marginRight: 15 }}
             />

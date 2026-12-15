@@ -39,7 +39,7 @@ const PaintIconButton = ({ row, col, active, onClick, toolName }) => {
       <div style={{
         width: `${iconSize}px`,
         height: `${iconSize}px`,
-        backgroundImage: 'url(/paint-icons.png)',
+        backgroundImage: 'url(paint-icons.png)',
         backgroundPosition: `${bgPosX}px ${bgPosY}px`,
         imageRendering: 'pixelated', // Keeps it crisp
         backgroundRepeat: 'no-repeat'
@@ -53,7 +53,7 @@ const Paint = () => {
   const [isDrawing, setIsDrawing] = useState(false);
   const [color, setColor] = useState('#000000');
   const [tool, setTool] = useState('brush'); 
-  const [brushSize, setBrushSize] = useState(3);
+  const brushSize = 3;
 
   // Initialize Canvas
   useEffect(() => {

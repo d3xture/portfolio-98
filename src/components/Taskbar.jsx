@@ -46,7 +46,7 @@ const Taskbar = ({ windows, onToggle, onStartClick, startMenuOpen }) => {
         }}
       >
         <img 
-          src="https://win98icons.alexmeub.com/icons/png/windows_slanted-1.png" 
+          src="icons/windows_slanted-1.png" 
           alt="icon" 
           style={{ width: '18px', height: '18px', marginRight: '3px' }} 
         />
@@ -92,12 +92,7 @@ const Taskbar = ({ windows, onToggle, onStartClick, startMenuOpen }) => {
           >
             {/* Try to match icon to window title */}
             <img 
-              src={
-                win.id.includes('paint') ? "https://win98icons.alexmeub.com/icons/png/paint_file-2.png" :
-                win.id.includes('notepad') ? "https://win98icons.alexmeub.com/icons/png/notepad-5.png" :
-                win.id.includes('terminal') ? "https://win98icons.alexmeub.com/icons/png/console_prompt-0.png" :
-                "https://win98icons.alexmeub.com/icons/png/application_hourglass-0.png"
-              } 
+              src={win.icon || 'icons/application_hourglass-0.png'}
               alt="" 
               style={{ width: '16px', height: '16px', marginRight: '5px' }} 
             />
@@ -120,7 +115,7 @@ const Taskbar = ({ windows, onToggle, onStartClick, startMenuOpen }) => {
       }}>
         {/* Tiny Icons */}
         <div style={{ display: 'flex', marginRight: '8px' }}>
-          <img src="https://win98icons.alexmeub.com/icons/png/loudspeaker_rays-0.png" alt="vol" style={{ width: '16px', height: '16px', marginRight: '2px' }} />
+          <img src="icons/loudspeaker_rays-0.png" alt="vol" style={{ width: '16px', height: '16px', marginRight: '2px' }} />
         </div>
         
         {/* Clock */}

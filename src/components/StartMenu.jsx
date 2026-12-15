@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const SubMenu = ({ items, onOpenWindow, onClose }) => {
+const SubMenu = ({ items, onAction, onClose }) => {
   return (
     <div style={{
       position: 'absolute',
@@ -15,18 +15,18 @@ const SubMenu = ({ items, onOpenWindow, onClose }) => {
       zIndex: 10000
     }}>
       {items.map((item, i) => (
-        <MenuItem key={i} item={item} onOpenWindow={onOpenWindow} onClose={onClose} />
+        <MenuItem key={i} item={item} onAction={onAction} onClose={onClose} />
       ))}
     </div>
   );
 };
 
-const MenuItem = ({ item, onOpenWindow, onClose }) => {
+const MenuItem = ({ item, onAction, onClose }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const handleClick = () => {
     if (item.action) {
-      onOpenWindow(item.action);
+      onAction(item.action);
       onClose(); // Close the start menu
     }
   };
@@ -54,55 +54,57 @@ const MenuItem = ({ item, onOpenWindow, onClose }) => {
 
       {/* Show Submenu on Hover */}
       {item.submenu && isHovered && (
-        <SubMenu items={item.submenu} onOpenWindow={onOpenWindow} onClose={onClose} />
+        <SubMenu items={item.submenu} onAction={onAction} onClose={onClose} />
       )}
     </div>
   );
 };
 
-const StartMenu = ({ isOpen, onClose, onOpenWindow }) => {
+const StartMenu = ({ isOpen, onClose, onAction }) => {
   if (!isOpen) return null;
 
   // --- MENU DATA STRUCTURE ---
+  const I = (n) => `icons/${n}.png`;
   const menuItems = [
-    { 
-      label: 'Programs', 
-      icon: 'https://win98icons.alexmeub.com/icons/png/programs-0.png',
+    {
+      label: 'Programs', icon: I('directory_open_cool-0'),
       submenu: [
-        { 
-          label: 'Accessories', 
-          icon: 'https://win98icons.alexmeub.com/icons/png/directory_open-0.png',
+        { label: 'Hidayah', icon: 'apps/hidayah/favicon.ico', action: 'hidayahApp' },
+        { label: 'Internet Explorer', icon: I('msie1-2'), action: 'explorer' },
+        { label: 'MS-DOS Prompt', icon: I('console_prompt-0'), action: 'terminal' },
+        {
+          label: 'Accessories', icon: I('directory_open_cool-0'),
           submenu: [
-            { label: 'Paint', icon: 'https://win98icons.alexmeub.com/icons/png/paint_file-2.png', action: 'paint' },
-            { label: 'Notepad', icon: 'https://win98icons.alexmeub.com/icons/png/notepad-5.png', action: 'notepad' },
-            { label: 'Winamp', icon: 'https://win98icons.alexmeub.com/icons/png/cd_audio_cd-2.png', action: 'winamp' },
-          ]
+            { label: 'Notepad', icon: I('notepad-5'), action: 'notepad' },
+            { label: 'Paint', icon: I('paint_file-2'), action: 'paint' },
+            { label: 'Winamp', icon: I('cd_audio_cd-2'), action: 'winamp' },
+          ],
         },
-        { label: 'MS-DOS Prompt', icon: 'https://win98icons.alexmeub.com/icons/png/console_prompt-0.png', action: 'terminal' },
-        { label: 'Internet Explorer', icon: 'https://win98icons.alexmeub.com/icons/png/msie1-2.png', action: 'explorer' },
-      ]
+      ],
     },
-    { 
-      label: 'Documents', 
-      icon: 'https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png', 
+    {
+      label: 'Documents', icon: I('directory_open_file_mydocs-4'),
       submenu: [
-        { label: 'My Projects', icon: 'https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png', action: 'projects' },
-        { label: 'Resume.txt', icon: 'https://win98icons.alexmeub.com/icons/png/notepad-5.png', action: 'notepad' },
-      ]
+        { label: 'My Projects', icon: I('directory_closed-4'), action: 'projects' },
+        { label: 'Resume.txt', icon: I('notepad-5'), action: 'notepad' },
+        { label: 'Hidayah README', icon: I('notepad-5'), action: 'doc:Hidayah' },
+        { label: 'Findustad README', icon: I('notepad-5'), action: 'doc:Findustad' },
+        { label: 'FilmHex', icon: I('directory_closed-4'), action: 'filmhex' },
+      ],
     },
-    { 
-      label: 'Settings', 
-      icon: 'https://win98icons.alexmeub.com/icons/png/settings_gear-0.png',
+    {
+      label: 'Settings', icon: I('settings_gear-0'),
       submenu: [
-         { label: 'System Properties', icon: 'https://win98icons.alexmeub.com/icons/png/chm-2.png', action: 'system' }
-      ]
+        { label: 'Display Properties', icon: I('display_properties-4'), action: 'display' },
+        { label: 'System Properties', icon: I('chm-2'), action: 'system' },
+      ],
     },
-    { label: 'Find', icon: 'https://win98icons.alexmeub.com/icons/png/search_file-2.png' },
-    { label: 'Help', icon: 'https://win98icons.alexmeub.com/icons/png/help_book_big-0.png', action: 'about' },
-    { label: 'Run...', icon: 'https://win98icons.alexmeub.com/icons/png/application_hourglass-0.png' },
+    { label: 'Find', icon: I('search_file-2'), action: 'find' },
+    { label: 'Help', icon: I('help_book_big-0'), action: 'help' },
+    { label: 'Run...', icon: I('application_hourglass-0'), action: 'run' },
     { isSeparator: true },
-    { label: 'Log Off Harris...', icon: 'https://win98icons.alexmeub.com/icons/png/key_win-4.png' },
-    { label: 'Shut Down...', icon: 'https://win98icons.alexmeub.com/icons/png/shut_down_cool-5.png' },
+    { label: 'Log Off Harris...', icon: I('key_win-4'), action: 'logoff' },
+    { label: 'Shut Down...', icon: I('shut_down_cool-5'), action: 'shutdown' },
   ];
 
   return (
@@ -144,7 +146,7 @@ const StartMenu = ({ isOpen, onClose, onOpenWindow }) => {
         {menuItems.map((item, index) => (
           item.isSeparator ? 
             <div key={index} style={{ height: '1px', backgroundColor: 'gray', margin: '4px 2px', borderBottom: '1px solid white' }} /> :
-            <MenuItem key={index} item={item} onOpenWindow={onOpenWindow} onClose={onClose} />
+            <MenuItem key={index} item={item} onAction={onAction} onClose={onClose} />
         ))}
       </div>
     </div>
